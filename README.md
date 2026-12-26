@@ -66,6 +66,7 @@ make ARCH=arm64 CC=clang-11 CROSS_COMPILE=aarch64-linux-gnu- \
 - 4.19 上两条 sepolicy rule 仍会报失败（`allow zygote zygote capability sys_chroot`、
   `allow zygote nsfs file { open read }`，因为 `nsfs` 类型不存在），不影响开机 / su / zygisk。
 - 仅供 4.19.157 (DBY-W09) 使用，刷机有风险，请先备份 boot 分区。
+- 不支持selinux隐藏
 
 ## Credits & License
 
