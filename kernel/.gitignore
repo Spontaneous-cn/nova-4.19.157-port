@@ -1,0 +1,39 @@
+# Firmware binari
+drivers/fw-api/
+qca-cmn/
+
+# Build artifacts
+*.o
+*.ko
+*.a
+*.cmd
+*.d
+.tmp_*
+Module.symvers
+modules.builtin
+modules.order
+.config
+include/generated/
+include/config/
+
+# --- local build outputs (Nova 4.19 port working tree) ---
+/vmlinux
+/vmlinux.*
+/System.map
+/arch/arm64/boot/Image
+/arch/arm64/boot/Image.gz
+/arch/arm64/boot/Image.lz4
+arch/*/include/generated/
+scripts/dtc/dtc
+scripts/dtc/*.lex.c
+scripts/dtc/*.tab.c
+scripts/genksyms/*.lex.c
+scripts/genksyms/*.tab.c
+scripts/kconfig/zconf.lex.c
+scripts/kconfig/zconf.tab.c
+scripts/kconfig/conf
+scripts/kconfig/mconf
+scripts/mod/modpost
+scripts/basic/fixdep
+scripts/selinux/genheaders/genheaders
+scripts/selinux/mdp/mdp
