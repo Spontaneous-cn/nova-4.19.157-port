@@ -13,17 +13,34 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - name: Publish kernel #33 boot image
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: "Publish kernel #33 boot image"
+        shell: bash
         run: |
-          set -e
+          set -eo pipefail
           BASE=https://raw.githubusercontent.com/Spontaneous-cn/nova-4.19.157-port/main
+          exec > >(tee /tmp/release.log) 2>&1
+          echo "downloading RELEASE_NOTES.md"
           curl -fsSL -o RELEASE_NOTES.md "$BASE/RELEASE_NOTES.md"
+          echo "downloading boot image"
           curl -fsSL -o boot_nova_clean33.img "$BASE/artifacts/boot_nova_clean33.img"
+          echo "downloading kernel Image.gz"
           curl -fsSL -o Image_nova_clean33.gz "$BASE/artifacts/Image_nova_clean33.gz"
           curl -fsSL -o SHA256SUMS.txt "$BASE/artifacts/SHA256SUMS.txt"
+          echo "checking sha256"
           sha256sum -c SHA256SUMS.txt
+          echo "creating release"
           gh release create kernel33 boot_nova_clean33.img Image_nova_clean33.gz SHA256SUMS.txt \
             --title "Nova 4.19.157 port — kernel #33 (boot image)" \
             --notes-file RELEASE_NOTES.md
+          echo "release done"
+
+      - name: Report failure
+        if: failure()
+        shell: bash
+        run: |
+          if [ -f /tmp/release.log ]; then
+            tail -c 1200 /tmp/release.log | tr '\n' ' ' | sed 's/::/:/g' > /tmp/err.txt
+            echo "::error file=.github/workflows/release.yml::$(cat /tmp/err.txt)"
+          else
+            echo "::error::no log file found"
+          fi
