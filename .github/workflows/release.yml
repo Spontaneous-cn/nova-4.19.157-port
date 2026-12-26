@@ -1,0 +1,27 @@
+name: Release boot image
+
+on:
+  push:
+    paths:
+      - '.github/workflows/release.yml'
+      - 'RELEASE_NOTES.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create GitHub Release with boot image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create kernel33 \
+            artifacts/boot_nova_clean33.img \
+            artifacts/Image_nova_clean33.gz \
+            artifacts/SHA256SUMS.txt \
+            --title "Nova 4.19.157 port — kernel #33 (boot image)" \
+            --notes-file RELEASE_NOTES.md
